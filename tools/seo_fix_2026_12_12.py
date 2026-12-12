@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # 一次性 SEO/GEO 修復腳本（2026-12-12）。執行後會自我刪除。
+# trigger: 2026-12-12T12:40+08:00
 import json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

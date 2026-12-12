@@ -11,9 +11,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Guard
+        id: guard
+        run: |
+          if [ ! -f tools/seo_fix_2026_12_12.py ]; then
+            echo "script already removed - nothing to do"
+            echo "skip=true" >> $GITHUB_OUTPUT
+          else
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
       - name: Run fix script
+        if: steps.guard.outputs.skip == 'false'
         run: python3 tools/seo_fix_2026_12_12.py
       - name: Commit and push
+        if: steps.guard.outputs.skip == 'false'
         run: |
           git config user.name "ijdi301"
           git config user.email "ijdi301@users.noreply.github.com"
