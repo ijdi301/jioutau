@@ -1,0 +1,22 @@
+name: seo-fix-2026-12-12
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/seo_fix_2026_12_12.py'
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run fix script
+        run: python3 tools/seo_fix_2026_12_12.py
+      - name: Commit and push
+        run: |
+          git config user.name "ijdi301"
+          git config user.email "ijdi301@users.noreply.github.com"
+          git add -A
+          git commit -m "fix(seo/geo): robots 括號、8 頁地址統一、3 頁補 JSON-LD、手機表格溢出、sitemap lastmod" || echo "nothing to commit"
+          git push
