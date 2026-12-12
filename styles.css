@@ -539,3 +539,12 @@ td.price{font-weight:850;color:var(--brand-dark);white-space:nowrap}
 .quickbar .v.social-lines a.quick-line:hover{background:var(--line-green-dark);color:#fff;text-decoration:none}
 .quickbar .v.social-lines a.quick-line:focus-visible{outline:3px solid #9BE6B8;outline-offset:3px}
 .quickbar .v.social-lines a.quick-line .line-ic{margin-right:.34em}
+
+/* ===== 手機版表格：390px 不再橫向溢出（2026-12-12 新增，僅影響 <=480px） ===== */
+@media(max-width:480px){
+  .table-scroll{overflow-x:visible}
+  .table-scroll table{min-width:0;width:100%;font-size:14.5px;table-layout:fixed}
+  .table-scroll thead th{white-space:normal;padding:11px 10px;font-size:13.5px;line-height:1.5}
+  .table-scroll tbody td{padding:11px 10px;word-break:break-word;overflow-wrap:anywhere;line-height:1.7}
+  .table-scroll td.price{white-space:normal}
+}
