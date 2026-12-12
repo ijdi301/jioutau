@@ -1,4 +1,4 @@
-# 久淘攀岩抱石館-宜蘭店（JT Climbing) 官方網站 robots.txt
+# 久淘攀岩抱石館-宜蘭店（JT Climbing） 官方網站 robots.txt
 # Jiou-Tau Bouldering Gym (Yilan) — https://jioutau.com/
 
 User-agent: *
